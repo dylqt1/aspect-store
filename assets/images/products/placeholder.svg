@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#eaeae6"/>
+  <path fill="#cfcfca" d="M190 150l70-30c10 25 30 40 40 40s30-15 40-40l70 30 70 70-50 55-40-30v240H210V245l-40 30-50-55z"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="3" fill="#5e5e5e">IMAGE COMING SOON</text>
+</svg>

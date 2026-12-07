@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | ASPECT</title>
+  <meta name="description" content="The story, mission, values and team behind ASPECT streetwear.">
+  <!-- Fonts: Anton (tall condensed headings), Instrument Serif italic (script accent), Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ========== HEADER (same on every page) ========== -->
+  <p class="announcement">Drop 01 — 3 new designs — out now · Cash on delivery</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="aspect — home" width="110" height="28"></a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="products.html#collections">Collections</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- Shown by api.js only when the admin is logged in -->
+          <li class="admin-only" hidden><a href="admin.html">Admin</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- api.js changes this to "Logout" when someone is logged in -->
+        <a class="auth-link" href="login.html">Login</a>
+        <button type="button" class="bag-btn" aria-label="Bag, 0 items">Bag <span class="bag-count" aria-hidden="true">0</span></button>
+        <!-- (The Bag button is left out on the login page) -->
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">
+          <span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-header fade-in">
+      <div class="container">
+        <h1>About us</h1>
+        <p class="muted">You’ll never truly know what’s out there until you step out.</p>
+      </div>
+    </header>
+
+    <!-- STORY -->
+    <section class="section" aria-labelledby="story-title">
+      <div class="container two-col">
+        <img src="assets/images/lookbook/lookbook-1.jpg" alt="Black-and-white photo of a model wearing the Live by Perspective tee" width="800" height="1000" loading="lazy">
+        <div>
+          <p class="label">Our story · Est. 2025</p>
+          <h2 id="story-title">Embrace the <span class="script">unknown.</span></h2>
+          <p>ASPECT started with a simple idea: clothes should push you out the door. Every piece is a reminder to move, wander and change, printed on heavyweight cotton that keeps up.</p>
+          <p>Our first collection, Drop 01, has three graphics: See the World, Shift Focus and Live by Perspective. Each one is a different way of looking at the same street.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION + VALUES -->
+    <section class="section section-alt" aria-labelledby="mission-title">
+      <div class="container">
+        <p class="label">Our mission</p>
+        <h2 id="mission-title" style="font-size:2.2rem;max-width:800px">Make bold streetwear that gets you <span class="script">out</span> the door.</h2>
+        <ul class="values" style="margin-top:32px">
+          <li><h3>Embrace change</h3><p class="muted">Try new things, even if they don’t work the first time.</p></li>
+          <li><h3>Community first</h3><p class="muted">Our customers shape every drop through feedback, pop-ups and photos.</p></li>
+          <li><h3>Built to last</h3><p class="muted">Fewer, better pieces made from heavyweight fabric.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TEAM (placeholder names — replace with your team) -->
+    <section class="section section-alt" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-title"><h2 id="team-title">Meet the team</h2></div>
+        <ul class="team">
+          <li><div class="initials" aria-hidden="true">JD</div><h3>Juan Dela Cruz</h3><p>Founder &amp; designer</p></li>
+          <li><div class="initials" aria-hidden="true">MS</div><h3>Maria Santos</h3><p>Graphic artist</p></li>
+          <li><div class="initials" aria-hidden="true">PR</div><h3>Paolo Reyes</h3><p>Operations</p></li>
+          <li><div class="initials" aria-hidden="true">AG</div><h3>Ana Garcia</h3><p>Community &amp; social</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="section" aria-labelledby="community-title">
+      <div class="container two-col">
+        <div>
+          <p class="label">Community</p>
+          <h2 id="community-title">Wear it. Tag us. Get featured.</h2>
+          <p>We share photos from the community every week and invite regulars to pop-ups and photo shoots first.</p>
+        </div>
+        <div class="hero-buttons">
+          <a class="btn btn-accent" href="products.html">Shop now</a>
+          <a class="btn btn-outline" href="contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER (same on every page) ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-logo"><img src="assets/images/logo.svg" alt="aspect" width="160" height="41"></p>
+          <p class="muted">Oversized streetwear made to move. Embrace change.</p>
+        </div>
+        <nav aria-labelledby="footer-shop">
+          <h2 id="footer-shop">Shop</h2>
+          <ul>
+            <li><a href="products.html">All products</a></li>
+            <li><a href="products.html#size-chart">Size chart</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Follow us</h2>
+          <!-- Replace with your real social media links -->
+          <ul class="social">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Visit us</h2>
+          <address>
+            2F Unit 4, 123 Sample Street<br>Brgy. Kapitolyo, Pasig City, Metro Manila 1603<br>
+            <a href="tel:+639170000000">+63 917 000 0000</a><br>
+            <a href="mailto:hello@aspectclothing.example">hello@aspectclothing.example</a>
+          </address>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span class="year">2026</span> ASPECT Clothing Co. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========== BAG DIALOG ========== -->
+  <dialog id="bag-dialog" aria-labelledby="bag-title">
+    <div class="dialog-head">
+      <h2 id="bag-title">Your bag</h2>
+      <button type="button" class="close-btn">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p class="bag-empty">Your bag is empty. <a href="products.html">Browse products</a>.</p>
+      <ul class="bag-list"></ul>
+      <p class="bag-total"><span>Total</span><span class="bag-total-amount">₱0.00</span></p>
+      <a class="btn btn-full checkout-btn" href="checkout.html">Checkout</a>
+    </div>
+  </dialog>
+
+  <!-- Pop-up message after adding to bag (role="status" is read aloud) -->
+  <div class="toast" role="status" hidden></div>
+
+  <!-- app.js = shared code for every page (login session, menu, bag, shop, checkout) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

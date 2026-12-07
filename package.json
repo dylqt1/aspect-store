@@ -1,0 +1,17 @@
+{
+  "name": "infomandatabase",
+  "version": "1.0.0",
+  "description": "ASPECT streetwear store — HTML/CSS/JS frontend + Express/MySQL backend (ICS2608)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "images": "node scripts/download-images.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  }
+}

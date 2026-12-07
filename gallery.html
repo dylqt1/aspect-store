@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | ASPECT</title>
+  <meta name="description" content="The ASPECT Drop 01 lookbook gallery: street photos of See the World, Shift Focus and Live by Perspective.">
+  <!-- Fonts: Anton (tall condensed headings), Instrument Serif italic (script accent), Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="gallery">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ========== HEADER (same on every page) ========== -->
+  <p class="announcement">Drop 01 — 3 new designs — out now · Cash on delivery</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="aspect — home" width="110" height="28"></a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="products.html#collections">Collections</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- Shown by api.js only when the admin is logged in -->
+          <li class="admin-only" hidden><a href="admin.html">Admin</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- api.js changes this to "Logout" when someone is logged in -->
+        <a class="auth-link" href="login.html">Login</a>
+        <button type="button" class="bag-btn" aria-label="Bag, 0 items">Bag <span class="bag-count" aria-hidden="true">0</span></button>
+        <!-- (The Bag button is left out on the login page) -->
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">
+          <span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-header fade-in">
+      <div class="container">
+        <p class="label">Drop 01 lookbook</p>
+        <h1>Gallery</h1>
+        <p class="muted">Shot in black and white on the street. Hover over a photo to see it in colour.</p>
+      </div>
+    </header>
+    <section class="section" aria-label="Lookbook photos">
+      <div class="container">
+        <ul class="gallery">
+          <li><figure>
+            <img src="assets/images/lookbook/lookbook-2.jpg" alt="Model wearing the See the World tee in a black-and-white street photo" width="800" height="1000" loading="lazy">
+            <figcaption><span>01</span>See the World</figcaption>
+          </figure></li>
+          <li><figure>
+            <img src="assets/images/lookbook/lookbook-3.jpg" alt="Model wearing the Shift Focus tee in a black-and-white street photo" width="800" height="1000" loading="lazy">
+            <figcaption><span>02</span>Shift Focus</figcaption>
+          </figure></li>
+          <li><figure>
+            <img src="assets/images/lookbook/lookbook-5.jpg" alt="Model wearing the See the World tee, front view" width="800" height="1000" loading="lazy">
+            <figcaption><span>03</span>See the World, front</figcaption>
+          </figure></li>
+          <li><figure>
+            <img src="assets/images/lookbook/lookbook-4.jpg" alt="Model wearing the Live by Perspective tee in a black-and-white street photo" width="800" height="1000" loading="lazy">
+            <figcaption><span>04</span>Live by Perspective</figcaption>
+          </figure></li>
+          <li><figure>
+            <img src="assets/images/lookbook/lookbook-6.jpg" alt="Model wearing the Shift Focus tee, front view" width="800" height="1000" loading="lazy">
+            <figcaption><span>05</span>Shift Focus, front</figcaption>
+          </figure></li>
+          <li><figure>
+            <img src="assets/images/lookbook/lookbook-1.jpg" alt="Close-up of a model wearing the Live by Perspective tee" width="800" height="1000" loading="lazy">
+            <figcaption><span>06</span>Live by Perspective, close-up</figcaption>
+          </figure></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section section-alt" aria-labelledby="gallery-cta">
+      <div class="container two-col">
+        <h2 id="gallery-cta">Wear the <span class="script">whole</span> drop.</h2>
+        <div>
+          <p class="muted">All three Drop 01 tees are ₱570 each, in sizes S to 2XL.</p>
+          <a class="btn" href="products.html?category=drop%2001#shop">Shop the tees</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER (same on every page) ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-logo"><img src="assets/images/logo.svg" alt="aspect" width="160" height="41"></p>
+          <p class="muted">Oversized streetwear made to move. Embrace change.</p>
+        </div>
+        <nav aria-labelledby="footer-shop">
+          <h2 id="footer-shop">Shop</h2>
+          <ul>
+            <li><a href="products.html">All products</a></li>
+            <li><a href="products.html#size-chart">Size chart</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Follow us</h2>
+          <!-- Replace with your real social media links -->
+          <ul class="social">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Visit us</h2>
+          <address>
+            2F Unit 4, 123 Sample Street<br>Brgy. Kapitolyo, Pasig City, Metro Manila 1603<br>
+            <a href="tel:+639170000000">+63 917 000 0000</a><br>
+            <a href="mailto:hello@aspectclothing.example">hello@aspectclothing.example</a>
+          </address>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span class="year">2026</span> ASPECT Clothing Co. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========== BAG DIALOG ========== -->
+  <dialog id="bag-dialog" aria-labelledby="bag-title">
+    <div class="dialog-head">
+      <h2 id="bag-title">Your bag</h2>
+      <button type="button" class="close-btn">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p class="bag-empty">Your bag is empty. <a href="products.html">Browse products</a>.</p>
+      <ul class="bag-list"></ul>
+      <p class="bag-total"><span>Total</span><span class="bag-total-amount">₱0.00</span></p>
+      <a class="btn btn-full checkout-btn" href="checkout.html">Checkout</a>
+    </div>
+  </dialog>
+
+  <!-- Pop-up message after adding to bag (role="status" is read aloud) -->
+  <div class="toast" role="status" hidden></div>
+
+  <!-- app.js = shared code for every page (login session, menu, bag, shop, checkout) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

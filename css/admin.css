@@ -1,0 +1,154 @@
+/* =====================================================================
+   css/admin.css — Login page + Admin page
+   (Loaded after styles.css, only on login.html and admin.html)
+   Mobile first, then tablet (600px+) and desktop (1024px+).
+   ===================================================================== */
+
+/* ---------- LOGIN PAGE: card on the left, photo on the right ---------- */
+.login-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); }
+.login-side { display: flex; flex-direction: column; padding: 24px var(--page-padding) 48px; }
+.login-back {
+  align-self: flex-start; text-decoration: none;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--grey); transition: color 0.2s ease;
+}
+.login-back:hover { color: var(--amber); }
+.login-card { width: 100%; max-width: 420px; margin: auto; padding-top: 48px; animation: fadeIn 0.5s ease both; }
+.login-logo { height: 36px; width: auto; margin-bottom: 28px; }
+.login-card h1 { font-size: 4.5rem; margin-bottom: 8px; }
+.login-card .lead { color: var(--grey); margin: 0 0 28px; }
+
+/* Input with an icon inside it */
+.login-field { position: relative; margin-bottom: 14px; }
+.login-field svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: var(--grey); transition: fill 0.2s ease; }
+.login-field input {
+  width: 100%; padding: 14px 14px 14px 44px;
+  background: var(--charcoal); color: var(--bone);
+  border: 1px solid #4a4a48; font: inherit; transition: border-color 0.2s ease;
+}
+.login-field input::placeholder { color: #8c8c89; }
+.login-field input:focus { border-color: var(--amber); outline: none; }
+.login-field:focus-within svg { fill: var(--amber); }
+.login-field input[aria-invalid="true"] { border-color: var(--error); }
+.login-error { color: var(--error); font-weight: 700; font-size: 0.9rem; min-height: 1.4em; margin: 0 0 12px; }
+.logged-in-box { border: 1px solid var(--line); border-left: 4px solid var(--amber); padding: 18px; margin-bottom: 20px; }
+
+/* Photo side (hidden on phones) */
+.login-photo { display: none; }
+
+/* ---------- ADMIN PAGE ---------- */
+/* Admin header + section links */
+.admin-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 24px; padding-bottom: 8px; }
+.admin-tabs a {
+  padding: 8px 14px; border: 1px solid var(--line); text-decoration: none;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+.admin-tabs a:hover { border-color: var(--amber); color: var(--amber); }
+.admin-h2 { font-size: 2.4rem; margin: 0; }
+#admin-app .section { padding: 40px 0; }
+
+/* Overview numbers */
+.stats { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stats li { background: var(--charcoal); border: 1px solid var(--line); padding: 16px; }
+.stat-num { display: block; font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--amber); }
+.stat-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.toolbar label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); }
+.toolbar select, .inline-edit input, .stock-cell input {
+  background: var(--black); color: var(--bone); border: 1px solid #4a4a48; padding: 8px; font: inherit;
+}
+
+/* Admin tables. On phones every row turns into a card:
+   the <thead> is hidden and each cell shows its own label from data-label. */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead { display: none; }
+.data-table tr { display: block; border: 1px solid var(--line); background: var(--black); margin-bottom: 12px; padding: 8px 12px; }
+.data-table tr.is-hidden { opacity: 0.65; }
+.data-table td { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.data-table td:last-child { border-bottom: 0; }
+.data-table td::before {
+  content: attr(data-label); display: block; margin-bottom: 4px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey);
+}
+.item-list { margin: 0; padding-left: 18px; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Per-order status dropdown + Update button */
+.status-edit { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.status-edit select {
+  background: var(--black); color: var(--bone); border: 1px solid #4a4a48;
+  padding: 8px; font: inherit; font-size: 0.85rem; transition: border-color 0.2s ease;
+}
+.status-edit select:focus { border-color: var(--amber); }
+.status-edit select:disabled, .status-edit .btn:disabled { opacity: 0.5; }
+
+.product-cell { display: flex; align-items: center; gap: 12px; }
+.product-cell img { width: 56px; height: 56px; object-fit: cover; background: var(--bone); }
+.inline-edit { display: flex; gap: 6px; }
+.inline-edit input { width: 110px; }
+.image-edit { margin-top: 10px; }
+.image-edit input { width: 100%; min-width: 0; flex: 1; font-size: 0.85rem; }
+.stock-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.stock-cell { display: grid; gap: 2px; text-align: center; }
+.stock-cell label { font-size: 0.7rem; font-weight: 700; color: var(--grey); }
+.stock-cell input { width: 58px; text-align: center; }
+
+/* Status badges */
+.status {
+  display: inline-block; padding: 3px 8px; margin: 0 8px 6px 0;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+.status-pending { color: var(--amber); }
+.status-confirmed, .status-shipped { color: #93c5fd; }
+.status-completed { color: #86efac; }
+.status-cancelled { color: var(--error); }
+
+/* Add product form */
+.admin-form { max-width: 900px; }
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 20px; }
+.stock-fieldset { border: 1px solid var(--line); padding: 16px; margin: 0 0 20px; }
+.stock-fieldset legend { font-weight: 700; font-size: 0.85rem; padding: 0 6px; }
+.stock-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+
+
+/* =====================================================================
+   TABLET — 600px and wider
+   ===================================================================== */
+@media (min-width: 600px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stock-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* =====================================================================
+   DESKTOP — 1024px and wider
+   ===================================================================== */
+@media (min-width: 1024px) {
+  /* Login: two columns, photo on the right */
+  .login-page { grid-template-columns: 1fr 1.1fr; }
+  .login-side { padding: 32px 56px 48px; }
+  .login-card h1 { font-size: 6rem; }
+  .login-photo { display: block; position: relative; background: #141414; overflow: hidden; }
+  .login-photo::before {     /* the photo, in black and white */
+    content: ""; position: absolute; inset: 0;
+    background: url("../assets/images/lookbook/lookbook-1.jpg") center 30% / cover no-repeat;
+    filter: grayscale(100%) contrast(1.1);
+  }
+  .login-photo::after {      /* thin amber rule along the edge (kept in colour) */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--amber);
+  }
+
+  /* Admin */
+  .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .data-table thead { display: table-header-group; }
+  .data-table tr { display: table-row; border: 0; padding: 0; background: none; }
+  .data-table tbody tr { transition: background 0.2s ease; }
+  .data-table tbody tr:hover { background: var(--charcoal); }
+  .data-table th, .data-table td { display: table-cell; padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .data-table th { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); background: var(--black); }
+  .data-table td::before { display: none; }
+}

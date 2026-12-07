@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | ASPECT</title>
+  <meta name="description" content="ASPECT store admin: products, stock, prices and pending orders.">
+  <!-- Fonts: Anton (tall condensed headings), Instrument Serif italic (script accent), Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ========== HEADER (same on every page) ========== -->
+  <p class="announcement">Drop 01 — 3 new designs — out now · Cash on delivery</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="aspect — home" width="110" height="28"></a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="products.html#collections">Collections</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- Shown by api.js only when the admin is logged in -->
+          <li class="admin-only" hidden><a href="admin.html" aria-current="page">Admin</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- api.js changes this to "Logout" when someone is logged in -->
+        <a class="auth-link" href="login.html">Login</a>
+        <button type="button" class="bag-btn" aria-label="Bag, 0 items">Bag <span class="bag-count" aria-hidden="true">0</span></button>
+        <!-- (The Bag button is left out on the login page) -->
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">
+          <span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-header fade-in">
+      <div class="container admin-head">
+        <div>
+          <p class="label">Admin access</p>
+          <h1>Store <span class="script">admin</span></h1>
+        </div>
+        <button type="button" class="btn btn-outline logout-btn admin-only" hidden>Log out</button>
+      </div>
+    </header>
+
+    <!-- Shown when the visitor is NOT logged in as admin (admin.js decides) -->
+    <section class="section" id="admin-guard" hidden>
+      <div class="container">
+        <div class="notice">
+          <h2>Admins only</h2>
+          <p class="muted" id="admin-guard-text">Please log in with the admin account to open this page.</p>
+          <a class="btn" href="login.html?next=admin.html">Log in as admin</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Everything below stays hidden until the server confirms the admin session -->
+    <div id="admin-app" hidden>
+      <nav class="admin-tabs container" aria-label="Admin sections">
+        <a href="#overview">Overview</a>
+        <a href="#orders">Orders</a>
+        <a href="#products">Products</a>
+        <a href="#add-product">Add product</a>
+      </nav>
+
+      <!-- OVERVIEW -->
+      <section class="section" id="overview" aria-labelledby="overview-title">
+        <div class="container">
+          <h2 id="overview-title" class="admin-h2">Overview</h2>
+          <ul class="stats" id="stats">
+            <li><span class="stat-num" data-stat="pending">–</span><span class="stat-label">Pending orders</span></li>
+            <li><span class="stat-num" data-stat="customers">–</span><span class="stat-label">Customers</span></li>
+            <li><span class="stat-num" data-stat="products">–</span><span class="stat-label">Products</span></li>
+            <li><span class="stat-num" data-stat="hidden">–</span><span class="stat-label">Hidden products</span></li>
+            <li><span class="stat-num" data-stat="units">–</span><span class="stat-label">Units in stock</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="section section-alt" id="orders" aria-labelledby="orders-title">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="orders-title" class="admin-h2">Orders</h2>
+            <div class="toolbar">
+              <label for="order-status">Show</label>
+              <select id="order-status">
+                <option value="Pending" selected>Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="All">All orders</option>
+              </select>
+              <button type="button" class="btn btn-small btn-outline" id="refresh-orders">Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="orders-table">
+              <caption class="visually-hidden">Orders from the database</caption>
+              <thead>
+                <tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Customer</th><th scope="col">Items</th>
+                    <th scope="col">Qty</th><th scope="col">Total</th><th scope="col">Payment</th><th scope="col">Status</th><th scope="col">Change status</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted" id="orders-empty" hidden>No orders with this status.</p>
+        </div>
+      </section>
+
+      <!-- PRODUCTS: hide/show, price, stock -->
+      <section class="section" id="products" aria-labelledby="products-title">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="products-title" class="admin-h2">Products</h2>
+            <p class="muted small">Hidden products stay in the database but customers can’t see or order them.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="products-table">
+              <caption class="visually-hidden">Products, prices, stock and visibility</caption>
+              <thead>
+                <tr><th scope="col">Product</th><th scope="col">Price (₱)</th><th scope="col">Stock per size</th><th scope="col">Visibility</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADD PRODUCT -->
+      <section class="section section-alt" id="add-product" aria-labelledby="add-title">
+        <div class="container">
+          <h2 id="add-title" class="admin-h2">Add product</h2>
+          <form id="add-product-form" class="contact-form admin-form" novalidate>
+            <div id="add-message" class="form-message" role="status" hidden></div>
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="new-name">Product name <span class="required">*</span></label>
+                <input type="text" id="new-name" maxlength="100" aria-describedby="new-name-error">
+                <p class="error" id="new-name-error"></p>
+              </div>
+              <div class="form-row">
+                <label for="new-category">Category <span class="required">*</span></label>
+                <!-- datalist suggests existing categories; typing a new name creates it -->
+                <input type="text" id="new-category" list="category-options" maxlength="100" aria-describedby="new-category-error">
+                <datalist id="category-options"></datalist>
+                <p class="error" id="new-category-error"></p>
+              </div>
+              <div class="form-row">
+                <label for="new-price">Price (₱) <span class="required">*</span></label>
+                <input type="number" id="new-price" min="1" step="0.01" aria-describedby="new-price-error">
+                <p class="error" id="new-price-error"></p>
+              </div>
+              <div class="form-row">
+                <label for="new-color">Colour <span class="required">*</span></label>
+                <input type="text" id="new-color" maxlength="30" value="Black" aria-describedby="new-color-error">
+                <p class="error" id="new-color-error"></p>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="new-image">Image URL or file path</label>
+              <input type="text" id="new-image" maxlength="255" placeholder="assets/images/products/my-tee.png" aria-describedby="new-image-hint">
+              <p class="muted small" id="new-image-hint">Put the picture in the assets/images/products folder and type assets/images/products/filename.png, or paste a full https:// link.</p>
+            </div>
+            <div class="form-row">
+              <label for="new-description">Description</label>
+              <textarea id="new-description" rows="3"></textarea>
+            </div>
+            <fieldset class="stock-fieldset">
+              <legend>Starting stock per size <span class="muted small">(leave a size blank if you don’t sell it)</span></legend>
+              <div class="stock-grid">
+                <div class="form-row"><label for="new-stock-S">S</label><input type="number" id="new-stock-S" min="0" step="1" placeholder="0"></div>
+                <div class="form-row"><label for="new-stock-M">M</label><input type="number" id="new-stock-M" min="0" step="1" placeholder="0"></div>
+                <div class="form-row"><label for="new-stock-L">L</label><input type="number" id="new-stock-L" min="0" step="1" placeholder="0"></div>
+                <div class="form-row"><label for="new-stock-XL">XL</label><input type="number" id="new-stock-XL" min="0" step="1" placeholder="0"></div>
+                <div class="form-row"><label for="new-stock-XXL">2XL</label><input type="number" id="new-stock-XXL" min="0" step="1" placeholder="0"></div>
+              </div>
+              <p class="error" id="new-stock-error"></p>
+            </fieldset>
+            <button type="submit" class="btn">Add product</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER (same on every page) ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-logo"><img src="assets/images/logo.svg" alt="aspect" width="160" height="41"></p>
+          <p class="muted">Oversized streetwear made to move. Embrace change.</p>
+        </div>
+        <nav aria-labelledby="footer-shop">
+          <h2 id="footer-shop">Shop</h2>
+          <ul>
+            <li><a href="products.html">All products</a></li>
+            <li><a href="products.html#size-chart">Size chart</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Follow us</h2>
+          <!-- Replace with your real social media links -->
+          <ul class="social">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Visit us</h2>
+          <address>
+            2F Unit 4, 123 Sample Street<br>Brgy. Kapitolyo, Pasig City, Metro Manila 1603<br>
+            <a href="tel:+639170000000">+63 917 000 0000</a><br>
+            <a href="mailto:hello@aspectclothing.example">hello@aspectclothing.example</a>
+          </address>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span class="year">2026</span> ASPECT Clothing Co. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========== BAG DIALOG ========== -->
+  <dialog id="bag-dialog" aria-labelledby="bag-title">
+    <div class="dialog-head">
+      <h2 id="bag-title">Your bag</h2>
+      <button type="button" class="close-btn">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p class="bag-empty">Your bag is empty. <a href="products.html">Browse products</a>.</p>
+      <ul class="bag-list"></ul>
+      <p class="bag-total"><span>Total</span><span class="bag-total-amount">₱0.00</span></p>
+      <a class="btn btn-full checkout-btn" href="checkout.html">Checkout</a>
+    </div>
+  </dialog>
+
+  <!-- Pop-up message after adding to bag (role="status" is read aloud) -->
+  <div class="toast" role="status" hidden></div>
+
+  <!-- app.js = shared code for every page (login session, menu, bag, shop, checkout) -->
+  <script src="js/app.js"></script>
+  <!-- admin.js = login page + admin page (same idea as the reference repo) -->
+  <script src="js/admin.js"></script>
+</body>
+</html>

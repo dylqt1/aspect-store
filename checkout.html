@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | ASPECT</title>
+  <meta name="description" content="Check out your ASPECT order. Cash on delivery.">
+  <!-- Fonts: Anton (tall condensed headings), Instrument Serif italic (script accent), Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ========== HEADER (same on every page) ========== -->
+  <p class="announcement">Drop 01 — 3 new designs — out now · Cash on delivery</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="aspect — home" width="110" height="28"></a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="products.html#collections">Collections</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- Shown by api.js only when the admin is logged in -->
+          <li class="admin-only" hidden><a href="admin.html">Admin</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- api.js changes this to "Logout" when someone is logged in -->
+        <a class="auth-link" href="login.html">Login</a>
+        <button type="button" class="bag-btn" aria-label="Bag, 0 items">Bag <span class="bag-count" aria-hidden="true">0</span></button>
+        <!-- (The Bag button is left out on the login page) -->
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">
+          <span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-header fade-in">
+      <div class="container">
+        <p class="label">Cash on delivery</p>
+        <h1>Checkout</h1>
+        <p class="muted">Fill in your delivery details. You pay the rider in cash when your order arrives.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <!-- Shown when the visitor is not logged in as the customer -->
+        <div id="checkout-guard" class="notice" hidden>
+          <h2>Log in to check out</h2>
+          <p class="muted" id="guard-text">Please log in with the customer account to place an order. Your bag will be saved.</p>
+          <a class="btn" href="login.html?next=checkout.html">Log in</a>
+        </div>
+
+        <!-- Shown when the bag is empty -->
+        <div id="checkout-empty" class="notice" hidden>
+          <h2>Your bag is empty</h2>
+          <p class="muted">Add a few pieces first.</p>
+          <a class="btn" href="products.html">Go to shop</a>
+        </div>
+
+        <!-- Shown after the order is saved -->
+        <div id="order-success" class="notice notice-success" tabindex="-1" hidden>
+          <h2>Order placed!</h2>
+          <p>Your order number is <strong id="success-id"></strong>.</p>
+          <p>Total to pay on delivery: <strong id="success-total"></strong></p>
+          <p class="muted">Status: Pending — we’ll confirm it soon.</p>
+          <a class="btn" href="products.html">Keep shopping</a>
+        </div>
+
+        <div id="checkout-area" class="contact-grid" hidden>
+          <!-- DELIVERY FORM — validated by checkout.js, sent to POST /api/orders -->
+          <form id="checkout-form" class="contact-form" novalidate>
+            <h2>Delivery details</h2>
+            <div id="checkout-message" class="form-message" role="status" tabindex="-1" hidden></div>
+            <div class="form-row">
+              <label for="fullName">Your full name <span class="required">*</span></label>
+              <input type="text" id="fullName" autocomplete="name" maxlength="100" aria-describedby="fullName-error">
+              <p class="error" id="fullName-error"></p>
+            </div>
+            <div class="form-row">
+              <label for="contactNumber">Your mobile number <span class="required">*</span></label>
+              <input type="tel" id="contactNumber" autocomplete="tel" placeholder="+639171234567" aria-describedby="contactNumber-error">
+              <p class="error" id="contactNumber-error"></p>
+            </div>
+            <label class="check-row"><input type="checkbox" id="same-recipient" checked> I’m also the one receiving the order</label>
+            <div class="form-row">
+              <label for="recipientName">Recipient name <span class="required">*</span></label>
+              <input type="text" id="recipientName" maxlength="100" aria-describedby="recipientName-error">
+              <p class="error" id="recipientName-error"></p>
+            </div>
+            <div class="form-row">
+              <label for="deliveryPhone">Recipient mobile number <span class="required">*</span></label>
+              <input type="tel" id="deliveryPhone" placeholder="+639171234567" aria-describedby="deliveryPhone-error">
+              <p class="error" id="deliveryPhone-error"></p>
+            </div>
+            <div class="form-row">
+              <label for="shippingAddress">Delivery address <span class="required">*</span></label>
+              <textarea id="shippingAddress" maxlength="255" autocomplete="street-address" aria-describedby="shippingAddress-error"></textarea>
+              <p class="error" id="shippingAddress-error"></p>
+            </div>
+            <button type="submit" class="btn btn-full" id="place-order">Place order (cash on delivery)</button>
+          </form>
+
+          <!-- ORDER SUMMARY — built from the bag in localStorage -->
+          <aside class="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Order summary</h2>
+            <ul class="summary-list" id="summary-list"></ul>
+            <table class="summary-totals">
+              <tbody>
+                <tr><th scope="row">Subtotal</th><td id="sum-subtotal">₱0.00</td></tr>
+                <tr><th scope="row">Shipping</th><td id="sum-shipping">₱0.00</td></tr>
+                <tr class="grand"><th scope="row">Total (COD)</th><td id="sum-total">₱0.00</td></tr>
+              </tbody>
+            </table>
+            <p class="muted small">Final prices come from our database when you place the order.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER (same on every page) ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-logo"><img src="assets/images/logo.svg" alt="aspect" width="160" height="41"></p>
+          <p class="muted">Oversized streetwear made to move. Embrace change.</p>
+        </div>
+        <nav aria-labelledby="footer-shop">
+          <h2 id="footer-shop">Shop</h2>
+          <ul>
+            <li><a href="products.html">All products</a></li>
+            <li><a href="products.html#size-chart">Size chart</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Follow us</h2>
+          <!-- Replace with your real social media links -->
+          <ul class="social">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Visit us</h2>
+          <address>
+            2F Unit 4, 123 Sample Street<br>Brgy. Kapitolyo, Pasig City, Metro Manila 1603<br>
+            <a href="tel:+639170000000">+63 917 000 0000</a><br>
+            <a href="mailto:hello@aspectclothing.example">hello@aspectclothing.example</a>
+          </address>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span class="year">2026</span> ASPECT Clothing Co. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========== BAG DIALOG ========== -->
+  <dialog id="bag-dialog" aria-labelledby="bag-title">
+    <div class="dialog-head">
+      <h2 id="bag-title">Your bag</h2>
+      <button type="button" class="close-btn">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p class="bag-empty">Your bag is empty. <a href="products.html">Browse products</a>.</p>
+      <ul class="bag-list"></ul>
+      <p class="bag-total"><span>Total</span><span class="bag-total-amount">₱0.00</span></p>
+      <a class="btn btn-full checkout-btn" href="checkout.html">Checkout</a>
+    </div>
+  </dialog>
+
+  <!-- Pop-up message after adding to bag (role="status" is read aloud) -->
+  <div class="toast" role="status" hidden></div>
+
+  <!-- app.js = shared code for every page (login session, menu, bag, shop, checkout) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
