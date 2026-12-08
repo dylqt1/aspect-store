@@ -1,15 +1,15 @@
 // =====================================================================
 // actions/placeOrder.js
-// POST /api/placeorder — the logged-in customer places a cash-on-delivery order
+// POST /api/placeorder — a logged-in customer or admin places a cash-on-delivery order
 // body: { fullName, contactNumber, recipientName, shippingAddress,
 //         deliveryPhone, items: [{ variantId, quantity }] }
 // =====================================================================
 import { makeOrder, checkOrderable, SHIPPING_FEE } from '../lib/Database.js';
-import { requireRole } from '../lib/auth.js';
+import { requireLogin } from '../lib/auth.js';
 import { sendError } from '../lib/http.js';
 
 export async function placeOrder(req, res) {
-    if (!requireRole(req, res, 'customer')) {
+    if (!requireLogin(req, res)) {
         return;
     }
 

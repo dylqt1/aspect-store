@@ -388,14 +388,16 @@ function initLogin() {
 
   // Where each account goes after logging in
   function pageForRole(role) {
-    if (role === 'admin') {
-      return 'admin.html';
-    }
-    // ?next=checkout.html sends the customer back to checkout.
+    // ?next=checkout.html sends you back to checkout (customer or admin).
     // Only our own .html pages are allowed (no redirects to other sites).
     const next = new URLSearchParams(window.location.search).get('next');
-    if (next && /^[a-z]+\.html$/.test(next) && next !== 'admin.html') {
-      return next;
+    if (next && /^[a-z]+\.html$/.test(next)) {
+      if (next !== 'admin.html' || role === 'admin') {
+        return next;
+      }
+    }
+    if (role === 'admin') {
+      return 'admin.html';
     }
     return 'products.html';
   }
@@ -727,7 +729,7 @@ function initShop() {
 
 
 /* =====================================================================
-   7. CHECKOUT (checkout.html — customer account only)
+   7. CHECKOUT (checkout.html — customer or admin account)
    ===================================================================== */
 function initCheckout() {
   const checkoutArea = document.querySelector('#checkout-area');
@@ -753,12 +755,8 @@ function initCheckout() {
   async function startCheckout() {
     const session = getSession();
 
-    if (!session || session.role !== 'customer') {
+    if (!session) {
       document.querySelector('#checkout-guard').hidden = false;
-      if (session && session.role === 'admin') {
-        document.querySelector('#guard-text').textContent =
-          'You are logged in as admin. Log out, then log in with the customer account to place an order.';
-      }
       return;
     }
     if (bag.length === 0) {
