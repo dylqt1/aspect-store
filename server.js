@@ -1,10 +1,9 @@
 // =====================================================================
 // server.js — runs the ASPECT store        npm start → http://localhost:3000
 //
-// Works like the reference repo's dev-server.js:
-//   • every API address is mapped to ONE handler file in /api
-//   • the website files (HTML in this folder + /assets /css /js) are served
-// Only those website files are served — never .env, /lib, /db or /api code.
+//   1. Actions: each web address runs ONE function from the /actions folder
+//   2. Website files: the .html pages + /images /css /frontend-js
+// Only website files are sent to the browser — never .env, /lib, /db or /actions.
 // =====================================================================
 import 'dotenv/config';
 import express from 'express';
@@ -12,16 +11,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import login from './api/login.js';
-import logout from './api/logout.js';
-import session from './api/session.js';
-import settings from './api/settings.js';
-import products from './api/products.js';
-import orders from './api/orders.js';
-import adminSummary from './api/admin/summary.js';
-import adminProducts from './api/admin/products.js';
-import adminVariants from './api/admin/variants.js';
-import adminOrders from './api/admin/orders.js';
+import { logIn, logOut, checkSession } from './actions/account.js';
+import { viewProducts } from './actions/viewProducts.js';
+import { placeOrder } from './actions/placeOrder.js';
+import {
+    viewSummary, viewAllProducts, addNewProduct, editProduct,
+    editStock, viewOrders, changeOrderStatus
+} from './actions/admin.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -29,41 +25,53 @@ const app = express();
 
 app.use(express.json());   // puts JSON request bodies in req.body
 
-// ---------- API: address → handler file ----------
-const apiRoutes = {
-    '/api/login': login,
-    '/api/logout': logout,
-    '/api/session': session,
-    '/api/settings': settings,
-    '/api/products': products,
-    '/api/orders': orders,
-    '/api/admin/summary': adminSummary,
-    '/api/admin/products': adminProducts,
-    '/api/admin/variants': adminVariants,
-    '/api/admin/orders': adminOrders
-};
-for (const [route, handler] of Object.entries(apiRoutes)) {
-    app.all(route, handler);   // each handler checks req.method itself
-}
-app.use('/api', (req, res) => res.status(404).json({ error: 'API route not found.' }));
+// ---------- 1. ACTIONS ----------
+// Account
+app.post('/api/login', logIn);
+app.post('/api/logout', logOut);
+app.get('/api/session', checkSession);
 
-// ---------- Website files ----------
-app.use('/assets', express.static(path.join(ROOT, 'assets')));
+// Shop (customers)
+app.get('/api/viewproducts', viewProducts);
+app.post('/api/placeorder', placeOrder);
+
+// Admin page
+app.get('/api/admin/summary', viewSummary);
+app.get('/api/admin/viewproducts', viewAllProducts);
+app.post('/api/admin/addproduct', addNewProduct);
+app.post('/api/admin/updateproduct', editProduct);
+app.post('/api/admin/updatestock', editStock);
+app.get('/api/admin/vieworders', viewOrders);
+app.post('/api/admin/updateorder', changeOrderStatus);
+
+// Any other /api address
+app.use('/api', (req, res) => {
+    res.status(404).json({ error: 'Action not found.' });
+});
+
+// ---------- 2. WEBSITE FILES ----------
+app.use('/images', express.static(path.join(ROOT, 'images')));
 app.use('/css', express.static(path.join(ROOT, 'css')));
-app.use('/js', express.static(path.join(ROOT, 'js')));
+app.use('/frontend-js', express.static(path.join(ROOT, 'frontend-js')));
 
 // "/" → index.html, "/about.html" → about.html (only plain .html names in this folder)
 app.get(['/', '/:page'], (req, res, next) => {
     const page = req.params.page || 'index.html';
-    if (!/^[a-z-]+\.html$/.test(page)) return next();
+    if (!/^[a-z-]+\.html$/.test(page)) {
+        return next();
+    }
     const file = path.join(ROOT, page);
-    if (!fs.existsSync(file)) return next();
+    if (!fs.existsSync(file)) {
+        return next();
+    }
     res.sendFile(file);
 });
 
-app.use((req, res) => res.status(404).send('Page not found.'));
+app.use((req, res) => {
+    res.status(404).send('Page not found.');
+});
 
-// Bad JSON in a request body
+// Bad JSON in a request body, or any other error
 app.use((err, req, res, next) => {
     if (err.type === 'entity.parse.failed') {
         return res.status(400).json({ error: 'Request body must be valid JSON.' });

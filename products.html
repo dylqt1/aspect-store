@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="shop">
@@ -19,27 +19,27 @@
   <p class="announcement">Drop 01 — 3 new designs — out now · Cash on delivery</p>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="aspect — home" width="110" height="28"></a>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="aspect — home" width="110" height="28"></a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Main">
+      <nav class="main-nav" id="main-nav">
         <ul>
-          <li><a href="products.html" aria-current="page">Shop</a></li>
+          <li><a href="products.html" class="active">Shop</a></li>
           <li><a href="products.html#collections">Collections</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <!-- Shown by api.js only when the admin is logged in -->
+          <!-- Shown by app.js only when the admin is logged in -->
           <li class="admin-only" hidden><a href="admin.html">Admin</a></li>
         </ul>
       </nav>
 
       <div class="header-right">
-        <!-- api.js changes this to "Logout" when someone is logged in -->
+        <!-- app.js changes this to "Logout" when someone is logged in -->
         <a class="auth-link" href="login.html">Login</a>
-        <button type="button" class="bag-btn" aria-label="Bag, 0 items">Bag <span class="bag-count" aria-hidden="true">0</span></button>
+        <button type="button" class="bag-btn">Bag <span class="bag-count">0</span></button>
         <!-- (The Bag button is left out on the login page) -->
-        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">
-          <span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span>
+        <button type="button" class="menu-btn">
+          <span class="menu-icon"></span><span class="menu-text">Menu</span>
         </button>
       </div>
     </div>
@@ -54,41 +54,41 @@
     </header>
 
     <!-- COLLECTIONS: each card links back to this page with a category filter -->
-    <section class="section section-alt" id="collections" aria-labelledby="collections-title">
+    <section class="section section-alt" id="collections">
       <div class="container">
         <div class="section-title"><h2 id="collections-title">Collections</h2></div>
         <ul class="collections">
           <li><a class="collection-card" href="products.html?category=drop%2001#shop">
-            <img src="assets/images/lookbook/lookbook-2.jpg" alt="Model wearing a Drop 01 graphic tee" loading="lazy">
+            <img src="images/lookbook/lookbook-2.jpg" alt="Model wearing a Drop 01 graphic tee" loading="lazy">
             <div><h3>Drop 01</h3><p>3 graphic tees · ₱570 each</p></div></a></li>
           <li><a class="collection-card" href="gallery.html">
-            <img src="assets/images/lookbook/lookbook-4.jpg" alt="Model in an ASPECT tee from the Drop 01 lookbook" loading="lazy">
+            <img src="images/lookbook/lookbook-4.jpg" alt="Model in an ASPECT tee from the Drop 01 lookbook" loading="lazy">
             <div><h3>Lookbook</h3><p>See Drop 01 on the street</p></div></a></li>
           <li><a class="collection-card" href="products.html#shop">
-            <img src="assets/images/lookbook/lookbook-5.jpg" alt="Street photo from the ASPECT lookbook" loading="lazy">
+            <img src="images/lookbook/lookbook-5.jpg" alt="Street photo from the ASPECT lookbook" loading="lazy">
             <div><h3>Everything</h3><p>The full range</p></div></a></li>
         </ul>
       </div>
     </section>
 
-    <section class="section" id="shop" aria-labelledby="list-title">
+    <section class="section" id="shop">
       <div class="container">
         <h2 id="list-title" class="visually-hidden">Product list</h2>
         <!-- Category filter buttons -->
-        <!-- Shown by api.js when the customer is logged in -->
+        <!-- Shown by app.js when the customer is logged in -->
         <p class="login-note customer-only" hidden>Logged in as <strong>customer</strong>. Add items to your bag, then check out — you pay cash on delivery.</p>
 
-        <!-- Category buttons are created by shop.js from the categories in the database -->
-        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
-        <p class="result-text muted" role="status">Loading products…</p>
+        <!-- Category buttons are created by app.js from the categories in the database -->
+        <div class="filters" id="filters"></div>
+        <p class="result-text muted">Loading products…</p>
 
-        <!-- Product cards are created by shop.js from GET /api/products -->
+        <!-- Product cards are created by app.js from GET /api/viewproducts -->
         <ul class="product-grid" id="product-list"></ul>
       </div>
     </section>
 
     <!-- SIZE CHART (sample measurements — replace with your real ones) -->
-    <section class="section section-alt" id="size-chart" aria-labelledby="size-title">
+    <section class="section section-alt" id="size-chart">
       <div class="container">
         <h2 id="size-title">Size chart</h2>
         <div class="table-wrap">
@@ -108,8 +108,8 @@
     </section>
   </main>
 
-  <!-- ========== PRODUCT DETAILS DIALOG (filled in by shop.js) ========== -->
-  <dialog id="details-dialog" aria-labelledby="details-title">
+  <!-- ========== PRODUCT DETAILS DIALOG (filled in by app.js) ========== -->
+  <dialog id="details-dialog">
     <div class="dialog-head">
       <h2 id="details-title">Product</h2>
       <button type="button" class="close-btn">Close</button>
@@ -134,10 +134,10 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-logo"><img src="assets/images/logo.svg" alt="aspect" width="160" height="41"></p>
+          <p class="footer-logo"><img src="images/logo.svg" alt="aspect" width="160" height="41"></p>
           <p class="muted">Oversized streetwear made to move. Embrace change.</p>
         </div>
-        <nav aria-labelledby="footer-shop">
+        <nav>
           <h2 id="footer-shop">Shop</h2>
           <ul>
             <li><a href="products.html">All products</a></li>
@@ -168,7 +168,7 @@
   </footer>
 
   <!-- ========== BAG DIALOG ========== -->
-  <dialog id="bag-dialog" aria-labelledby="bag-title">
+  <dialog id="bag-dialog">
     <div class="dialog-head">
       <h2 id="bag-title">Your bag</h2>
       <button type="button" class="close-btn">Close</button>
@@ -181,10 +181,10 @@
     </div>
   </dialog>
 
-  <!-- Pop-up message after adding to bag (role="status" is read aloud) -->
-  <div class="toast" role="status" hidden></div>
+  <!-- Pop-up notification (e.g. after adding to the bag) -->
+  <div class="notification" hidden></div>
 
   <!-- app.js = shared code for every page (login session, menu, bag, shop, checkout) -->
-  <script src="js/app.js"></script>
+  <script src="frontend-js/app.js"></script>
 </body>
 </html>

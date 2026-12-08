@@ -11,7 +11,7 @@
      5. Hero (home page)
      6. Product cards, filters, collections, size chart
      7. About, Gallery, Contact, Footer
-     8. Dialogs + toast
+     8. Dialogs + notification
      9. Media queries (mobile first):
           default  = mobile  (under 600px)
           600px+   = tablet
@@ -216,7 +216,7 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible {
   font-family: var(--font-display); font-size: 2rem; text-transform: uppercase; text-decoration: none;
   transition: color 0.2s ease;
 }
-.main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--amber); }
+.main-nav a:hover, .main-nav a.active { color: var(--amber); }
 
 .header-right { display: flex; align-items: center; gap: 10px; }
 .bag-btn {
@@ -472,11 +472,11 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
 .remove-btn { background: none; border: 0; color: var(--amber); text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.85rem; }
 .bag-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 16px; }
 
-.toast {
+.notification {
   position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 200;
   background: var(--amber); color: var(--black); padding: 12px 18px; font-weight: 700;
 }
-.toast[hidden] { display: none; }
+.notification[hidden] { display: none; }
 
 /* =====================================================================
    9a. TABLET — 600px and wider
@@ -513,7 +513,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
     font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em;
     border: 0; padding: 6px 0; border-bottom: 2px solid transparent;
   }
-  .main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--bone); border-bottom-color: var(--amber); }
+  .main-nav a:hover, .main-nav a.active { color: var(--bone); border-bottom-color: var(--amber); }
 
   /* Hero: text left, framed photo right */
   .hero-inner { grid-template-columns: 1.3fr 1fr; min-height: 640px; padding-top: 64px; padding-bottom: 72px; }
@@ -548,7 +548,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
   font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
   text-decoration: none; padding: 8px 4px; transition: color 0.2s ease;
 }
-.auth-link:hover, .auth-link[aria-current="page"] { color: var(--amber); }
+.auth-link:hover, .auth-link.active { color: var(--amber); }
 
 /* Boxes for messages like "Log in to check out" or "Order placed" */
 .notice {

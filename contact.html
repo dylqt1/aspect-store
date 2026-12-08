@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="contact">
@@ -19,27 +19,27 @@
   <p class="announcement">Drop 01 — 3 new designs — out now · Cash on delivery</p>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="aspect — home" width="110" height="28"></a>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="aspect — home" width="110" height="28"></a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Main">
+      <nav class="main-nav" id="main-nav">
         <ul>
           <li><a href="products.html">Shop</a></li>
           <li><a href="products.html#collections">Collections</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="contact.html" aria-current="page">Contact</a></li>
-          <!-- Shown by api.js only when the admin is logged in -->
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <!-- Shown by app.js only when the admin is logged in -->
           <li class="admin-only" hidden><a href="admin.html">Admin</a></li>
         </ul>
       </nav>
 
       <div class="header-right">
-        <!-- api.js changes this to "Logout" when someone is logged in -->
+        <!-- app.js changes this to "Logout" when someone is logged in -->
         <a class="auth-link" href="login.html">Login</a>
-        <button type="button" class="bag-btn" aria-label="Bag, 0 items">Bag <span class="bag-count" aria-hidden="true">0</span></button>
+        <button type="button" class="bag-btn">Bag <span class="bag-count">0</span></button>
         <!-- (The Bag button is left out on the login page) -->
-        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">
-          <span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span>
+        <button type="button" class="menu-btn">
+          <span class="menu-icon"></span><span class="menu-text">Menu</span>
         </button>
       </div>
     </div>
@@ -53,33 +53,33 @@
       </div>
     </header>
 
-    <section class="section" aria-label="Contact form and store details">
+    <section class="section">
       <div class="container contact-grid">
 
-        <!-- CONTACT FORM — validated by main.js (novalidate turns off the browser's own pop-ups) -->
+        <!-- CONTACT FORM — validated by app.js (novalidate turns off the browser's own pop-ups) -->
         <form class="contact-form" id="contact-form" novalidate>
           <h2>Send a message</h2>
           <p class="muted">Fields marked <span class="required">*</span> are required.</p>
-          <div id="form-message" class="form-message" role="status" hidden></div>
+          <div id="form-message" class="form-message" hidden></div>
 
           <div class="form-row">
             <label for="name">Full name <span class="required">*</span></label>
-            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+            <input type="text" id="name" name="name" autocomplete="name">
             <p class="error" id="name-error"></p>
           </div>
           <div class="form-row">
             <label for="email">Email <span class="required">*</span></label>
-            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+            <input type="email" id="email" name="email" autocomplete="email">
             <p class="error" id="email-error"></p>
           </div>
           <div class="form-row">
             <label for="phone">Mobile number (optional)</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="0917 123 4567" aria-describedby="phone-error">
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="0917 123 4567">
             <p class="error" id="phone-error"></p>
           </div>
           <div class="form-row">
             <label for="topic">Topic <span class="required">*</span></label>
-            <select id="topic" name="topic" aria-describedby="topic-error">
+            <select id="topic" name="topic">
               <option value="">Choose a topic</option>
               <option>Order status</option>
               <option>Sizing</option>
@@ -91,7 +91,7 @@
           </div>
           <div class="form-row">
             <label for="message">Message <span class="required">*</span></label>
-            <textarea id="message" name="message" aria-describedby="message-error"></textarea>
+            <textarea id="message" name="message"></textarea>
             <p class="error" id="message-error"></p>
           </div>
           <button type="submit" class="btn btn-accent">Send message</button>
@@ -124,7 +124,7 @@
     </section>
 
     <!-- FAQ — <details> opens and closes without any JavaScript -->
-    <section class="section section-alt faq" aria-labelledby="faq-title">
+    <section class="section section-alt faq">
       <div class="container">
         <h2 id="faq-title">FAQs</h2>
         <details><summary>How long does shipping take?</summary><p>Metro Manila: 2–4 business days. Provincial: 5–7 business days.</p></details><details><summary>How do I pay?</summary><p>All orders are cash on delivery (COD). Pay the rider in cash when your order arrives.</p></details><details><summary>Can I exchange my size?</summary><p>Yes, within 7 days of delivery if the item is unworn with tags. Message us with your order number.</p></details><details><summary>Will sold-out items be restocked?</summary><p>Some will. Follow us on Instagram to hear about restocks first.</p></details>
@@ -137,10 +137,10 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-logo"><img src="assets/images/logo.svg" alt="aspect" width="160" height="41"></p>
+          <p class="footer-logo"><img src="images/logo.svg" alt="aspect" width="160" height="41"></p>
           <p class="muted">Oversized streetwear made to move. Embrace change.</p>
         </div>
-        <nav aria-labelledby="footer-shop">
+        <nav>
           <h2 id="footer-shop">Shop</h2>
           <ul>
             <li><a href="products.html">All products</a></li>
@@ -171,7 +171,7 @@
   </footer>
 
   <!-- ========== BAG DIALOG ========== -->
-  <dialog id="bag-dialog" aria-labelledby="bag-title">
+  <dialog id="bag-dialog">
     <div class="dialog-head">
       <h2 id="bag-title">Your bag</h2>
       <button type="button" class="close-btn">Close</button>
@@ -184,10 +184,10 @@
     </div>
   </dialog>
 
-  <!-- Pop-up message after adding to bag (role="status" is read aloud) -->
-  <div class="toast" role="status" hidden></div>
+  <!-- Pop-up notification (e.g. after adding to the bag) -->
+  <div class="notification" hidden></div>
 
   <!-- app.js = shared code for every page (login session, menu, bag, shop, checkout) -->
-  <script src="js/app.js"></script>
+  <script src="frontend-js/app.js"></script>
 </body>
 </html>

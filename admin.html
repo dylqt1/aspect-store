@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -20,27 +20,27 @@
   <p class="announcement">Drop 01 — 3 new designs — out now · Cash on delivery</p>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="aspect — home" width="110" height="28"></a>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="aspect — home" width="110" height="28"></a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Main">
+      <nav class="main-nav" id="main-nav">
         <ul>
           <li><a href="products.html">Shop</a></li>
           <li><a href="products.html#collections">Collections</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <!-- Shown by api.js only when the admin is logged in -->
-          <li class="admin-only" hidden><a href="admin.html" aria-current="page">Admin</a></li>
+          <!-- Shown by app.js only when the admin is logged in -->
+          <li class="admin-only" hidden><a href="admin.html" class="active">Admin</a></li>
         </ul>
       </nav>
 
       <div class="header-right">
-        <!-- api.js changes this to "Logout" when someone is logged in -->
+        <!-- app.js changes this to "Logout" when someone is logged in -->
         <a class="auth-link" href="login.html">Login</a>
-        <button type="button" class="bag-btn" aria-label="Bag, 0 items">Bag <span class="bag-count" aria-hidden="true">0</span></button>
+        <button type="button" class="bag-btn">Bag <span class="bag-count">0</span></button>
         <!-- (The Bag button is left out on the login page) -->
-        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">
-          <span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span>
+        <button type="button" class="menu-btn">
+          <span class="menu-icon"></span><span class="menu-text">Menu</span>
         </button>
       </div>
     </div>
@@ -57,7 +57,7 @@
       </div>
     </header>
 
-    <!-- Shown when the visitor is NOT logged in as admin (admin.js decides) -->
+    <!-- Shown when the visitor is NOT logged in as admin (frontend-js/admin.js decides) -->
     <section class="section" id="admin-guard" hidden>
       <div class="container">
         <div class="notice">
@@ -70,7 +70,7 @@
 
     <!-- Everything below stays hidden until the server confirms the admin session -->
     <div id="admin-app" hidden>
-      <nav class="admin-tabs container" aria-label="Admin sections">
+      <nav class="admin-tabs container">
         <a href="#overview">Overview</a>
         <a href="#orders">Orders</a>
         <a href="#products">Products</a>
@@ -78,7 +78,7 @@
       </nav>
 
       <!-- OVERVIEW -->
-      <section class="section" id="overview" aria-labelledby="overview-title">
+      <section class="section" id="overview">
         <div class="container">
           <h2 id="overview-title" class="admin-h2">Overview</h2>
           <ul class="stats" id="stats">
@@ -92,7 +92,7 @@
       </section>
 
       <!-- ORDERS -->
-      <section class="section section-alt" id="orders" aria-labelledby="orders-title">
+      <section class="section section-alt" id="orders">
         <div class="container">
           <div class="section-title">
             <h2 id="orders-title" class="admin-h2">Orders</h2>
@@ -124,7 +124,7 @@
       </section>
 
       <!-- PRODUCTS: hide/show, price, stock -->
-      <section class="section" id="products" aria-labelledby="products-title">
+      <section class="section" id="products">
         <div class="container">
           <div class="section-title">
             <h2 id="products-title" class="admin-h2">Products</h2>
@@ -142,38 +142,38 @@
       </section>
 
       <!-- ADD PRODUCT -->
-      <section class="section section-alt" id="add-product" aria-labelledby="add-title">
+      <section class="section section-alt" id="add-product">
         <div class="container">
           <h2 id="add-title" class="admin-h2">Add product</h2>
           <form id="add-product-form" class="contact-form admin-form" novalidate>
-            <div id="add-message" class="form-message" role="status" hidden></div>
+            <div id="add-message" class="form-message" hidden></div>
             <div class="form-grid">
               <div class="form-row">
                 <label for="new-name">Product name <span class="required">*</span></label>
-                <input type="text" id="new-name" maxlength="100" aria-describedby="new-name-error">
+                <input type="text" id="new-name" maxlength="100">
                 <p class="error" id="new-name-error"></p>
               </div>
               <div class="form-row">
                 <label for="new-category">Category <span class="required">*</span></label>
                 <!-- datalist suggests existing categories; typing a new name creates it -->
-                <input type="text" id="new-category" list="category-options" maxlength="100" aria-describedby="new-category-error">
+                <input type="text" id="new-category" list="category-options" maxlength="100">
                 <datalist id="category-options"></datalist>
                 <p class="error" id="new-category-error"></p>
               </div>
               <div class="form-row">
                 <label for="new-price">Price (₱) <span class="required">*</span></label>
-                <input type="number" id="new-price" min="1" step="0.01" aria-describedby="new-price-error">
+                <input type="number" id="new-price" min="1" step="0.01">
                 <p class="error" id="new-price-error"></p>
               </div>
               <div class="form-row">
                 <label for="new-color">Colour <span class="required">*</span></label>
-                <input type="text" id="new-color" maxlength="30" value="Black" aria-describedby="new-color-error">
+                <input type="text" id="new-color" maxlength="30" value="Black">
                 <p class="error" id="new-color-error"></p>
               </div>
             </div>
             <div class="form-row">
               <label for="new-image">Image URL or file path</label>
-              <input type="text" id="new-image" maxlength="255" placeholder="assets/images/products/my-tee.png">
+              <input type="text" id="new-image" maxlength="255" placeholder="images/products/my-tee.png">
             </div>
             <div class="form-row">
               <label for="new-description">Description</label>
@@ -202,10 +202,10 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-logo"><img src="assets/images/logo.svg" alt="aspect" width="160" height="41"></p>
+          <p class="footer-logo"><img src="images/logo.svg" alt="aspect" width="160" height="41"></p>
           <p class="muted">Oversized streetwear made to move. Embrace change.</p>
         </div>
-        <nav aria-labelledby="footer-shop">
+        <nav>
           <h2 id="footer-shop">Shop</h2>
           <ul>
             <li><a href="products.html">All products</a></li>
@@ -236,7 +236,7 @@
   </footer>
 
   <!-- ========== BAG DIALOG ========== -->
-  <dialog id="bag-dialog" aria-labelledby="bag-title">
+  <dialog id="bag-dialog">
     <div class="dialog-head">
       <h2 id="bag-title">Your bag</h2>
       <button type="button" class="close-btn">Close</button>
@@ -249,12 +249,12 @@
     </div>
   </dialog>
 
-  <!-- Pop-up message after adding to bag (role="status" is read aloud) -->
-  <div class="toast" role="status" hidden></div>
+  <!-- Pop-up notification (e.g. after adding to the bag) -->
+  <div class="notification" hidden></div>
 
   <!-- app.js = shared code for every page (login session, menu, bag, shop, checkout) -->
-  <script src="js/app.js"></script>
-  <!-- admin.js = login page + admin page (same idea as the reference repo) -->
-  <script src="js/admin.js"></script>
+  <script src="frontend-js/app.js"></script>
+  <!-- admin.js = admin page code (uses the helpers in app.js) -->
+  <script src="frontend-js/admin.js"></script>
 </body>
 </html>

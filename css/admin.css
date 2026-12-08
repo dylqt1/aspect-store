@@ -29,7 +29,7 @@
 .login-field input::placeholder { color: #8c8c89; }
 .login-field input:focus { border-color: var(--amber); outline: none; }
 .login-field:focus-within svg { fill: var(--amber); }
-.login-field input[aria-invalid="true"] { border-color: var(--error); }
+.login-field input.invalid { border-color: var(--error); }
 .login-error { color: var(--error); font-weight: 700; font-size: 0.9rem; min-height: 1.4em; margin: 0 0 12px; }
 .logged-in-box { border: 1px solid var(--line); border-left: 4px solid var(--amber); padding: 18px; margin-bottom: 20px; }
 
@@ -135,7 +135,7 @@
   .login-photo { display: block; position: relative; background: #141414; overflow: hidden; }
   .login-photo::before {     /* the photo, in black and white */
     content: ""; position: absolute; inset: 0;
-    background: url("../assets/images/lookbook/lookbook-1.jpg") center 30% / cover no-repeat;
+    background: url("../images/lookbook/lookbook-1.jpg") center 30% / cover no-repeat;
     filter: grayscale(100%) contrast(1.1);
   }
   .login-photo::after {      /* thin amber rule along the edge (kept in colour) */

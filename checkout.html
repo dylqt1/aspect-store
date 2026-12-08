@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="checkout">
@@ -19,27 +19,27 @@
   <p class="announcement">Drop 01 — 3 new designs — out now · Cash on delivery</p>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="aspect — home" width="110" height="28"></a>
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="aspect — home" width="110" height="28"></a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Main">
+      <nav class="main-nav" id="main-nav">
         <ul>
           <li><a href="products.html">Shop</a></li>
           <li><a href="products.html#collections">Collections</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <!-- Shown by api.js only when the admin is logged in -->
+          <!-- Shown by app.js only when the admin is logged in -->
           <li class="admin-only" hidden><a href="admin.html">Admin</a></li>
         </ul>
       </nav>
 
       <div class="header-right">
-        <!-- api.js changes this to "Logout" when someone is logged in -->
+        <!-- app.js changes this to "Logout" when someone is logged in -->
         <a class="auth-link" href="login.html">Login</a>
-        <button type="button" class="bag-btn" aria-label="Bag, 0 items">Bag <span class="bag-count" aria-hidden="true">0</span></button>
+        <button type="button" class="bag-btn">Bag <span class="bag-count">0</span></button>
         <!-- (The Bag button is left out on the login page) -->
-        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">
-          <span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span>
+        <button type="button" class="menu-btn">
+          <span class="menu-icon"></span><span class="menu-text">Menu</span>
         </button>
       </div>
     </div>
@@ -83,38 +83,38 @@
           <!-- DELIVERY FORM — validated by checkout.js, sent to POST /api/orders -->
           <form id="checkout-form" class="contact-form" novalidate>
             <h2>Delivery details</h2>
-            <div id="checkout-message" class="form-message" role="status" tabindex="-1" hidden></div>
+            <div id="checkout-message" class="form-message" tabindex="-1" hidden></div>
             <div class="form-row">
               <label for="fullName">Your full name <span class="required">*</span></label>
-              <input type="text" id="fullName" autocomplete="name" maxlength="100" aria-describedby="fullName-error">
+              <input type="text" id="fullName" autocomplete="name" maxlength="100">
               <p class="error" id="fullName-error"></p>
             </div>
             <div class="form-row">
               <label for="contactNumber">Your mobile number <span class="required">*</span></label>
-              <input type="tel" id="contactNumber" autocomplete="tel" placeholder="+639171234567" aria-describedby="contactNumber-error">
+              <input type="tel" id="contactNumber" autocomplete="tel" placeholder="+639171234567">
               <p class="error" id="contactNumber-error"></p>
             </div>
             <label class="check-row"><input type="checkbox" id="same-recipient" checked> I’m also the one receiving the order</label>
             <div class="form-row">
               <label for="recipientName">Recipient name <span class="required">*</span></label>
-              <input type="text" id="recipientName" maxlength="100" aria-describedby="recipientName-error">
+              <input type="text" id="recipientName" maxlength="100">
               <p class="error" id="recipientName-error"></p>
             </div>
             <div class="form-row">
               <label for="deliveryPhone">Recipient mobile number <span class="required">*</span></label>
-              <input type="tel" id="deliveryPhone" placeholder="+639171234567" aria-describedby="deliveryPhone-error">
+              <input type="tel" id="deliveryPhone" placeholder="+639171234567">
               <p class="error" id="deliveryPhone-error"></p>
             </div>
             <div class="form-row">
               <label for="shippingAddress">Delivery address <span class="required">*</span></label>
-              <textarea id="shippingAddress" maxlength="255" autocomplete="street-address" aria-describedby="shippingAddress-error"></textarea>
+              <textarea id="shippingAddress" maxlength="255" autocomplete="street-address"></textarea>
               <p class="error" id="shippingAddress-error"></p>
             </div>
             <button type="submit" class="btn btn-full" id="place-order">Place order (cash on delivery)</button>
           </form>
 
           <!-- ORDER SUMMARY — built from the bag in localStorage -->
-          <aside class="summary" aria-labelledby="summary-title">
+          <aside class="summary">
             <h2 id="summary-title">Order summary</h2>
             <ul class="summary-list" id="summary-list"></ul>
             <table class="summary-totals">
@@ -136,10 +136,10 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-logo"><img src="assets/images/logo.svg" alt="aspect" width="160" height="41"></p>
+          <p class="footer-logo"><img src="images/logo.svg" alt="aspect" width="160" height="41"></p>
           <p class="muted">Oversized streetwear made to move. Embrace change.</p>
         </div>
-        <nav aria-labelledby="footer-shop">
+        <nav>
           <h2 id="footer-shop">Shop</h2>
           <ul>
             <li><a href="products.html">All products</a></li>
@@ -170,7 +170,7 @@
   </footer>
 
   <!-- ========== BAG DIALOG ========== -->
-  <dialog id="bag-dialog" aria-labelledby="bag-title">
+  <dialog id="bag-dialog">
     <div class="dialog-head">
       <h2 id="bag-title">Your bag</h2>
       <button type="button" class="close-btn">Close</button>
@@ -183,10 +183,10 @@
     </div>
   </dialog>
 
-  <!-- Pop-up message after adding to bag (role="status" is read aloud) -->
-  <div class="toast" role="status" hidden></div>
+  <!-- Pop-up notification (e.g. after adding to the bag) -->
+  <div class="notification" hidden></div>
 
   <!-- app.js = shared code for every page (login session, menu, bag, shop, checkout) -->
-  <script src="js/app.js"></script>
+  <script src="frontend-js/app.js"></script>
 </body>
 </html>

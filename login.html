@@ -6,7 +6,7 @@
   <title>Log in | ASPECT</title>
   <meta name="description" content="Log in to the ASPECT store to shop and check out, or to manage the store.">
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <!-- Fonts: Anton (tall condensed headings), Instrument Serif italic (script accent), Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
-<!-- data-page tells js/admin.js which page it is on (same idea as the reference repo) -->
+<!-- data-page tells frontend-js/app.js which page it is on -->
 <body data-page="login">
   <!-- Split screen: login card on the left, photo on the right (photo hides on phones).
        No shop header here, so there's no Bag button during login. -->
@@ -22,8 +22,8 @@
     <div class="login-side">
       <a class="login-back" href="index.html">&lsaquo; Back to site</a>
 
-      <section class="login-card" aria-labelledby="login-title">
-        <img class="login-logo" src="assets/images/logo.svg" alt="aspect" width="140" height="36">
+      <section class="login-card">
+        <img class="login-logo" src="images/logo.svg" alt="aspect" width="140" height="36">
         <h1 id="login-title">Log <span class="script">in</span></h1>
 
         <!-- Shown instead of the form when someone is already logged in -->
@@ -35,29 +35,28 @@
           </div>
         </div>
 
-        <!-- LOGIN FORM → POST /api/login { user, pass } (see js/admin.js → initLogin) -->
+        <!-- LOGIN FORM → POST /api/login { user, pass } (see frontend-js/app.js → initLogin) -->
         <form id="login-form" novalidate>
           <div class="login-field">
             <label class="visually-hidden" for="login-user">Username</label>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg>
-            <input id="login-user" type="text" placeholder="Username" autocomplete="username" required aria-describedby="login-error">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg>
+            <input id="login-user" type="text" placeholder="Username" autocomplete="username" required>
           </div>
           <div class="login-field">
             <label class="visually-hidden" for="login-pass">Password</label>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0112 0v3h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1zm2 0h8V7a4 4 0 00-8 0z"/></svg>
-            <input id="login-pass" type="password" placeholder="Password" autocomplete="current-password" required aria-describedby="login-error">
+            <svg viewBox="0 0 24 24"><path d="M6 10V7a6 6 0 0112 0v3h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1zm2 0h8V7a4 4 0 00-8 0z"/></svg>
+            <input id="login-pass" type="password" placeholder="Password" autocomplete="current-password" required>
           </div>
           <label class="check-row"><input type="checkbox" id="show-password"> Show password</label>
-          <p class="login-error" id="login-error" role="alert"></p>
+          <p class="login-error" id="login-error"></p>
           <button class="btn btn-full" type="submit">Log in</button>
         </form>
       </section>
     </div>
 
-    <div class="login-photo" role="img" aria-label="Black-and-white street photo of a model wearing the ASPECT Live by Perspective tee"></div>
+    <div class="login-photo"></div>
   </main>
 
-  <script src="js/app.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="frontend-js/app.js"></script>
 </body>
 </html>
