@@ -9,12 +9,13 @@
 //   POST /api/admin/deleteproduct  removeProduct      delete a product + its sizes for good
 //   GET  /api/admin/vieworders     viewOrders         orders (?status=Pending|...|All)
 //   POST /api/admin/updateorder    changeOrderStatus  move an order to a new status
+//   POST /api/admin/deleteorder    removeOrder        delete an order + its items, payment, shipment
 //
 // Every action starts with requireRole(...): only the admin account gets in.
 // =====================================================================
 import {
     listProducts, createProduct, updateProduct, setProductHidden, setProductImage, deleteProduct,
-    updateProductVariant, listOrders, updateOrderStatus, getSummary
+    updateProductVariant, listOrders, updateOrderStatus, deleteOrder, getSummary
 } from '../lib/Database.js';
 import { requireRole } from '../lib/auth.js';
 import { sendError } from '../lib/http.js';
@@ -105,7 +106,7 @@ export async function editStock(req, res) {
 }
 
 // "Delete permanently" button   body: { productId }
-// Refused (400) when the product has already been ordered — hide it instead.
+// Refused (400) while the product is still in an order — hide it, or delete those orders first.
 export async function removeProduct(req, res) {
     if (!requireRole(req, res, 'admin')) {
         return;
@@ -140,6 +141,21 @@ export async function changeOrderStatus(req, res) {
 
     try {
         return res.json({ order: await updateOrderStatus(body.orderId, body.status) });
+    } catch (err) {
+        return sendError(res, err);
+    }
+}
+
+// "Delete" button in an order row   body: { orderId }
+// Refused (400) while the order is Shipped.
+export async function removeOrder(req, res) {
+    if (!requireRole(req, res, 'admin')) {
+        return;
+    }
+    const body = req.body || {};
+
+    try {
+        return res.json({ deleted: await deleteOrder(body.orderId) });
     } catch (err) {
         return sendError(res, err);
     }

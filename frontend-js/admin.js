@@ -13,6 +13,7 @@
      GET  /api/admin/summary            overview numbers
      GET  /api/admin/vieworders?status= orders table
      POST /api/admin/updateorder        { orderId, status }
+     POST /api/admin/deleteorder        { orderId }
      GET  /api/admin/viewproducts       products table
      POST /api/admin/updateproduct      { productId, price | isHidden | imageUrl }
      POST /api/admin/updatestock        { variantId, stock }
@@ -95,7 +96,7 @@ function initAdmin() {
 
   /* ---------- 3. ORDERS --------------------------------------------------- */
   async function loadOrders() {
-    ordersBody.innerHTML = '<tr><td colspan="9">Loading…</td></tr>';
+    ordersBody.innerHTML = '<tr><td colspan="10">Loading…</td></tr>';
     try {
       const url = '/api/admin/vieworders?status=' + encodeURIComponent(orderStatus.value);
       const orders = (await apiRequest(url)).orders;
@@ -107,7 +108,7 @@ function initAdmin() {
       });
       ordersBody.innerHTML = html;
     } catch (error) {
-      ordersBody.innerHTML = '<tr><td colspan="9" class="error">' + error.message + '</td></tr>';
+      ordersBody.innerHTML = '<tr><td colspan="10" class="error">' + error.message + '</td></tr>';
     }
   }
 
@@ -173,7 +174,39 @@ function initAdmin() {
         <td data-label="Payment">COD · ${order.paymentStatus || '—'}</td>
         <td data-label="Status"><span class="status status-${order.status.toLowerCase()}">${order.status}</span></td>
         <td data-label="Change status">${statusDropdownHTML(order)}</td>
+        <td data-label="Delete">
+          <button type="button" class="btn btn-small btn-danger" data-action="delete-order" data-id="${order.orderId}" data-status="${order.status}"${order.status === 'Shipped' ? ' disabled title="Out for delivery"' : ''}>Delete</button>
+        </td>
       </tr>`;
+  }
+
+  // "Delete" button in an order row — asks first
+  async function deleteOrderRow(button) {
+    const id = button.dataset.id;
+    const sure = confirm(
+      'Delete order #' + id + ' permanently?\n\n' +
+      'This removes the order, its items, payment and shipment from the database. ' +
+      'If it was still Pending or Confirmed, its items go back into stock.\n\n' +
+      (button.dataset.status === 'Completed' ? 'This order is Completed, so its paid COD record is deleted too.\n\n' : '') +
+      'It cannot be undone.'
+    );
+    if (!sure) {
+      return;
+    }
+
+    button.disabled = true;
+    try {
+      const result = (await apiRequest('/api/admin/deleteorder', 'POST', { orderId: Number(id) })).deleted;
+      showNotification('Order #' + id + ' was deleted.');
+      loadOrders();
+      loadSummary();
+      if (result.restocked) {
+        loadProducts();   // the stock was put back
+      }
+    } catch (error) {
+      showNotification(error.message);
+      button.disabled = false;
+    }
   }
 
   // "Update" button in an order row
@@ -313,7 +346,7 @@ function initAdmin() {
       'Delete "' + name + '" permanently?\n\n' +
       'This removes the product and all its sizes from the database and the shop. ' +
       'It cannot be undone.\n\n' +
-      'Products that were already ordered cannot be deleted. Use "Hide from shop" for those.'
+      'Products that are still in an order cannot be deleted. Use "Hide from shop", or delete those orders first.'
     );
     if (!sure) {
       return false;
@@ -514,9 +547,13 @@ function initAdmin() {
   });
 
   ordersBody.addEventListener('click', function (event) {
-    const button = event.target.closest('[data-action="status"]');
-    if (button) {
-      changeStatus(button);
+    const statusButton = event.target.closest('[data-action="status"]');
+    if (statusButton) {
+      changeStatus(statusButton);
+    }
+    const deleteButton = event.target.closest('[data-action="delete-order"]');
+    if (deleteButton) {
+      deleteOrderRow(deleteButton);
     }
   });
 

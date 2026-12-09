@@ -61,6 +61,7 @@ token back in the `Authorization` header, and every admin action checks it with 
 | /api/admin/updateproduct | POST `{productId, price \| isHidden \| imageUrl}` | editProduct | admin |
 | /api/admin/updatestock | POST `{variantId, stock}` | editStock | admin |
 | /api/admin/deleteproduct | POST `{productId}` | removeProduct | admin |
+| /api/admin/deleteorder | POST `{orderId}` | removeOrder | admin |
 | /api/admin/vieworders | GET `?status=` | viewOrders | admin |
 | /api/admin/updateorder | POST `{orderId, status}` | changeOrderStatus | admin |
 
