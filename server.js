@@ -16,7 +16,7 @@ import { viewProducts } from './actions/viewProducts.js';
 import { placeOrder } from './actions/placeOrder.js';
 import {
     viewSummary, viewAllProducts, addNewProduct, editProduct,
-    editStock, viewOrders, changeOrderStatus
+    editStock, removeProduct, viewOrders, changeOrderStatus
 } from './actions/admin.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -41,6 +41,7 @@ app.get('/api/admin/viewproducts', viewAllProducts);
 app.post('/api/admin/addproduct', addNewProduct);
 app.post('/api/admin/updateproduct', editProduct);
 app.post('/api/admin/updatestock', editStock);
+app.post('/api/admin/deleteproduct', removeProduct);
 app.get('/api/admin/vieworders', viewOrders);
 app.post('/api/admin/updateorder', changeOrderStatus);
 

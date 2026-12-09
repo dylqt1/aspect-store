@@ -4,7 +4,7 @@
      1. Guard        only the admin account can use this page
      2. Overview     the number cards
      3. Orders       orders table + status dropdown
-     4. Products     price, image, stock and hide/show
+     4. Products     price, image, stock, hide/show and delete
      5. Add product  the "Add product" form
      6. Start
 
@@ -16,6 +16,7 @@
      GET  /api/admin/viewproducts       products table
      POST /api/admin/updateproduct      { productId, price | isHidden | imageUrl }
      POST /api/admin/updatestock        { variantId, stock }
+     POST /api/admin/deleteproduct      { productId }
      POST /api/admin/addproduct         new product
    Uses helpers from app.js: getSession, apiRequest, checkField,
    showNotification, formatPeso, sizeLabel.
@@ -259,7 +260,7 @@ function initAdmin() {
     }
 
     return `
-      <tr class="${p.isHidden ? 'is-hidden' : ''}" data-id="${p.productId}">
+      <tr class="${p.isHidden ? 'is-hidden' : ''}" data-id="${p.productId}" data-name="${p.name}">
         <td data-label="Product">
           <div class="product-cell">
             <img src="${p.imageUrl || PLACEHOLDER}" alt="${p.name} thumbnail" width="56" height="56">
@@ -289,6 +290,7 @@ function initAdmin() {
         <td data-label="Visibility">
           ${visibility}
           <button type="button" class="btn btn-small btn-outline" data-action="visibility">${visibilityButton}</button>
+          <button type="button" class="btn btn-small btn-danger" data-action="delete">Delete permanently</button>
         </td>
       </tr>`;
   }
@@ -302,6 +304,23 @@ function initAdmin() {
     } else {
       showNotification('Product is visible in the shop again.');
     }
+  }
+
+  // "Delete permanently" — asks first. Returns false if the admin said no.
+  async function deleteProductRow(row, id) {
+    const name = row.dataset.name;
+    const sure = confirm(
+      'Delete "' + name + '" permanently?\n\n' +
+      'This removes the product and all its sizes from the database and the shop. ' +
+      'It cannot be undone.\n\n' +
+      'Products that were already ordered cannot be deleted. Use "Hide from shop" for those.'
+    );
+    if (!sure) {
+      return false;
+    }
+    await apiRequest('/api/admin/deleteproduct', 'POST', { productId: id });
+    showNotification('"' + name + '" was deleted.');
+    return true;
   }
 
   // "Save" next to the price
@@ -357,6 +376,13 @@ function initAdmin() {
     button.disabled = true;
 
     try {
+      if (action === 'delete') {
+        const deleted = await deleteProductRow(row, id);
+        if (!deleted) {
+          button.disabled = false;   // the admin pressed Cancel
+          return;
+        }
+      }
       if (action === 'visibility') {
         await toggleVisibility(row, id);
       }

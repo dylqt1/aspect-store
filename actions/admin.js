@@ -6,13 +6,14 @@
 //   POST /api/admin/addproduct     addNewProduct      add a product + its sizes
 //   POST /api/admin/updateproduct  editProduct        change price, visibility or image
 //   POST /api/admin/updatestock    editStock          change one size's stock
+//   POST /api/admin/deleteproduct  removeProduct      delete a product + its sizes for good
 //   GET  /api/admin/vieworders     viewOrders         orders (?status=Pending|...|All)
 //   POST /api/admin/updateorder    changeOrderStatus  move an order to a new status
 //
 // Every action starts with requireRole(...): only the admin account gets in.
 // =====================================================================
 import {
-    listProducts, createProduct, updateProduct, setProductHidden, setProductImage,
+    listProducts, createProduct, updateProduct, setProductHidden, setProductImage, deleteProduct,
     updateProductVariant, listOrders, updateOrderStatus, getSummary
 } from '../lib/Database.js';
 import { requireRole } from '../lib/auth.js';
@@ -98,6 +99,21 @@ export async function editStock(req, res) {
     try {
         const variant = await updateProductVariant(body.variantId, null, null, body.stock);
         return res.json({ variant: variant });
+    } catch (err) {
+        return sendError(res, err);
+    }
+}
+
+// "Delete permanently" button   body: { productId }
+// Refused (400) when the product has already been ordered — hide it instead.
+export async function removeProduct(req, res) {
+    if (!requireRole(req, res, 'admin')) {
+        return;
+    }
+    const body = req.body || {};
+
+    try {
+        return res.json({ deleted: await deleteProduct(body.productId) });
     } catch (err) {
         return sendError(res, err);
     }
